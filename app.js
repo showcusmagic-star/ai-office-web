@@ -60,7 +60,7 @@
   }
 
   function placeholder(value) {
-    return !value || /YOUR_|example\.com|000000000000-xxx/i.test(String(value));
+    return !value || /YOUR[-_]|example\.com|000000000000-xxx/i.test(String(value));
   }
 
   function stripHeader(text) {
