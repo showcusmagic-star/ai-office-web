@@ -3,6 +3,9 @@
 김대영 님의 **AI 비서실 대시보드**입니다. 메타 뮤즈 · 피클 AI 와 같은 대화방에서 말합니다.
 GitHub Pages 로 바로 열리는 정적 페이지이고, 서버는 `ai-office-relay` 하나뿐입니다.
 
+- 열기: **https://showcusmagic-star.github.io/ai-office-web/**
+- 미리보기(데이터 없음): `?demo=1`
+
 ## 쓰는 법
 
 1. `https://<아이디>.github.io/ai-office-web/` 를 엽니다.
@@ -51,7 +54,9 @@ OAuth 클라이언트 ID(웹 애플리케이션) → **승인된 JavaScript 원�
 - `index.html` · `styles.css` · `app.js` — 앱 (빌드 도구 없음)
 - `config.js` — 공개 설정 2개 (플레이스홀더)
 - `preview-390.html` — 390px 모바일 폭에서 레이아웃을 확인하는 도움 페이지
-- `login-preview.png` 등 — 배포 후 화면 캡처 (선택)
+
+> 정적 파일은 GitHub Pages 가 10분간 캐시합니다. `styles.css`·`app.js`·`config.js` 를 고친 뒤
+> 바로 반영되게 하려면 `index.html` 의 `?v=3` 숫자를 하나 올려 주세요.
 
 ## 보안
 
