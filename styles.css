@@ -38,6 +38,7 @@ body {
 }
 
 .hidden { display: none !important; }
+[hidden] { display: none !important; }
 .muted { color: var(--ink-soft); }
 .tiny { font-size: 12px; }
 .error { color: var(--danger); font-size: 13px; min-height: 18px; margin: 10px 0 0; }
