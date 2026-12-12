@@ -236,6 +236,7 @@
   /* ---------------------------------------------------------- 그리기 */
   function partyOf(source) {
     if (source === 'pickle') return { cls: 'pickle', name: '피클 AI', emoji: '🥒' };
+    if (source === 'claude') return { cls: 'claude', name: '클로드 듀엣', emoji: '🟠' };
     return { cls: 'muse', name: '메타 뮤즈', emoji: '🎭' };
   }
 
@@ -315,10 +316,10 @@
 
   var EMPTY_DESK =
     '<div class="empty"><span class="big">💬</span>아래에 지시를 적으면<br>' +
-    '피클 AI 또는 메타 뮤즈가 답해요.</div>';
+    '피클 AI · 메타 뮤즈 · 클로드 듀엣이 답해요.</div>';
   var EMPTY_ROOM =
     '<div class="empty"><span class="big">🤝</span>자동 회의를 켜고 주제를 보내면<br>' +
-    '두 AI가 차례로 답을 이어 갑니다.<br><span class="tiny">4턴 · 6턴 · 8턴 중에 고를 수 있어요.</span></div>';
+    '세 AI가 차례로 답을 이어 갑니다.<br><span class="tiny">4턴 · 6턴 · 8턴 중에 고를 수 있어요.</span></div>';
 
   function render() {
     renderRoomDot();
@@ -594,6 +595,14 @@
         topic: '12월 마술 강의 홍보 문구', reply: null,
         created_at: at(30), replied_at: null,
         meeting_id: 'mtg_demo', turn_index: 3, max_turns: 4, turns_left: 1
+      },
+      {
+        id: 'msg_demo5', source: 'claude', status: 'done', acked: true,
+        message: '이번 주 강의 제안서 초안 잡아 줘',
+        topic: '이번 주 강의 제안서 초안 잡아 줘',
+        reply: '제안서는 ①대상·인원 ②기대효과 ③90분 구성 ④견적 4블록으로 잡았습니다. 초안 링크는 Gmail 초안함에 넣어 뒀어요 — 보내기 전에 확인만 해 주세요.',
+        created_at: at(1500), replied_at: at(1480),
+        meeting_id: null, turn_index: 1, max_turns: 1, turns_left: 0
       },
       {
         id: 'msg_demo4', source: 'pickle', status: 'done', acked: true,
