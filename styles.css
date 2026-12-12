@@ -267,7 +267,7 @@ button { font: inherit; cursor: pointer; }
   gap: 5px;
   padding: 0 2px;
 }
-.row.me .who-line { flex-direction: row-reverse; }
+.row.me .who-line { justify-content: flex-end; }
 
 .badge {
   background: #eef0f4;
