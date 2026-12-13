@@ -1,6 +1,6 @@
 /* AI 비서실 · 대시보드 스타일
    - 모바일(390px) 우선, 넓은 화면에서는 대화 폭만 넓어집니다.
-   - 색: 나=노랑 #FEE500, 피클=민트, 메타 뮤즈=연보라, 클로드 듀엣=살구, 울트론=보라
+   - 색: 나=노랑 #FEE500, 피클=민트, 메타 뮤즈=연보라, 클로드 듀엣=살구, 울트론=보라, 제미나이=하늘
 */
 
 :root {
@@ -19,6 +19,8 @@
   --claude-ink: #5a2a0b;
   --ultron: #c9b3f7;
   --ultron-ink: #241047;
+  --gemini: #c9e8ff;
+  --gemini-ink: #0d2f4a;
   --brand: #15161a;
   --danger: #d64545;
   --radius: 16px;
@@ -261,6 +263,7 @@ button { font: inherit; cursor: pointer; }
 .avatar.muse { background: var(--muse); }
 .avatar.claude { background: var(--claude); }
 .avatar.ultron { background: var(--ultron); }
+.avatar.gemini { background: var(--gemini); }
 
 .bubble-col { min-width: 0; max-width: 78%; display: flex; flex-direction: column; gap: 3px; }
 .row.me .bubble-col { align-items: flex-end; }
@@ -300,6 +303,7 @@ button { font: inherit; cursor: pointer; }
 .bubble.muse { background: var(--muse); color: var(--muse-ink); border-bottom-left-radius: 6px; }
 .bubble.claude { background: var(--claude); color: var(--claude-ink); border-bottom-left-radius: 6px; }
 .bubble.ultron { background: var(--ultron); color: var(--ultron-ink); border-bottom-left-radius: 6px; }
+.bubble.gemini { background: var(--gemini); color: var(--gemini-ink); border-bottom-left-radius: 6px; }
 
 .meta { font-size: 10.5px; color: #9aa0ad; padding: 0 3px; }
 

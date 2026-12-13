@@ -284,6 +284,7 @@
     if (source === 'pickle') return { cls: 'pickle', name: '피클 AI', emoji: '🥒' };
     if (source === 'claude') return { cls: 'claude', name: '클로드 듀엣', emoji: '🟠' };
     if (source === 'ultron') return { cls: 'ultron', name: '울트론', emoji: '🟣' };
+    if (source === 'gemini') return { cls: 'gemini', name: '제미나이', emoji: '💎' };
     return { cls: 'muse', name: '메타 뮤즈', emoji: '🎭' };
   }
 
@@ -363,7 +364,7 @@
 
   var EMPTY_DESK =
     '<div class="empty"><span class="big">💬</span>아래에 지시를 적으면<br>' +
-    '피클 AI · 메타 뮤즈 · 클로드 듀엣 · 울트론이 답해요.</div>';
+    '피클 AI · 메타 뮤즈 · 클로드 듀엣 · 울트론 · 제미나이가 답해요.</div>';
   var EMPTY_ROOM =
     '<div class="empty"><span class="big">🤝</span>자동 회의를 켜고 주제를 보내면<br>' +
     '네 AI가 차례로 답을 이어 갑니다.<br><span class="tiny">4턴 · 6턴 · 8턴 중에 고를 수 있어요.</span></div>';
@@ -646,6 +647,14 @@
         topic: '12월 마술 강의 홍보 문구', reply: null,
         created_at: at(30), replied_at: null,
         meeting_id: 'mtg_demo', turn_index: 3, max_turns: 4, turns_left: 1
+      },
+      {
+        id: 'msg_demo7', source: 'gemini', status: 'done', acked: true,
+        message: '내일 30명 기업 청렴교육 90분 구성안 3줄로 잡아 줘',
+        topic: '내일 30명 기업 청렴교육 90분 구성안 3줄로 잡아 줘',
+        reply: '①도입 15분 — 마술 오프닝으로 청렴 가치에 시선을 모으고 참여 동기를 만듭니다.\n②본격 60분 — 투명성·공정성을 관객 참여형 마술과 사례로 풀어냅니다.\n③마무리 15분 — 팀별 서약 카드 작성과 단체 마술로 마감합니다.',
+        created_at: at(420), replied_at: at(419),
+        meeting_id: null, turn_index: 1, max_turns: 1, turns_left: 0
       },
       {
         id: 'msg_demo6', source: 'ultron', status: 'done', acked: true,
