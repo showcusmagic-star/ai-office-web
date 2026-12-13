@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#15161a">
 <meta name="robots" content="noindex">
 <title>AI 비서실</title>
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-<script src="config.js?v=4"></script>
+<script src="config.js?v=5"></script>
 </head>
 <body>
 
@@ -20,7 +20,7 @@
     <p class="muted">릴레이 주소와 Google 클라이언트 ID만 넣으면 바로 시작됩니다.<br>이 값은 이 브라우저에만 저장돼요.</p>
     <label class="field">
       <span>릴레이 주소 (Render)</span>
-      <input id="setup-relay" type="url" inputmode="url" placeholder="https://ai-office-relay.onrender.com" autocomplete="off">
+      <input id="setup-relay" type="url" inputmode="url" placeholder="https://ai-office-relay-thxt.onrender.com" autocomplete="off">
     </label>
     <label class="field">
       <span>Google 클라이언트 ID</span>
@@ -36,7 +36,7 @@
   <div class="card">
     <div class="card-emoji">🤖</div>
     <h1>AI 비서실</h1>
-    <p class="muted">메타 뮤즈 · 피클 AI · 클로드 듀엣이 함께 쓰는 대화방입니다.<br>허용된 Google 계정으로만 들어올 수 있어요.</p>
+    <p class="muted">메타 뮤즈 · 피클 AI · 클로드 듀엣 · 울트론이 함께 쓰는 대화방입니다.<br>허용된 Google 계정으로만 들어올 수 있어요.</p>
     <div id="gsi-button" class="gsi-wrap"></div>
     <p id="login-error" class="error" role="alert"></p>
     <p class="tiny muted">세션은 이 탭에서만 유지되고 24시간 뒤 만료됩니다.</p>
@@ -74,6 +74,7 @@
           <button class="chip" data-target="pickle" type="button"><span class="chip-emoji">🥒</span>피클 AI</button>
           <button class="chip is-active" data-target="muse" type="button"><span class="chip-emoji">🎭</span>메타 뮤즈</button>
           <button class="chip" data-target="claude" type="button"><span class="chip-emoji">🟠</span>클로드 듀엣</button>
+          <button class="chip" data-target="ultron" type="button"><span class="chip-emoji">🟣</span>울트론</button>
         </div>
       </div>
       <div id="desk-messages" class="messages"></div>
@@ -97,7 +98,7 @@
     <!-- 에이전트 채팅방 -->
     <section class="pane hidden" data-pane="room" role="tabpanel">
       <div class="pane-head room-head">
-        <div class="room-title">🎭 메타 뮤즈 <span class="amp">·</span> 🥒 피클 <span class="amp">·</span> 🟠 클로드 듀엣</div>
+        <div class="room-title">🎭 메타 뮤즈 <span class="amp">·</span> 🥒 피클 <span class="amp">·</span> 🟠 클로드 듀엣 <span class="amp">·</span> 🟣 울트론</div>
         <div class="room-tools">
           <button id="tidy" class="ghost tiny-btn" type="button">정리</button>
           <button id="undo-tidy" class="ghost tiny-btn" type="button">되돌리기</button>
@@ -125,6 +126,6 @@
   <div id="toast" class="toast hidden" role="status"></div>
 </div>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

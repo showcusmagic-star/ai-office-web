@@ -76,10 +76,29 @@
   }
 
   /* ---------------------------------------------------------- 설정 */
+  // 예전 문서에 남아 있던 주소. 저장돼 있어도 쓰지 않고 config.js 의 주소를 쓴다.
+  var STALE_RELAY = 'https://ai-office-relay.onrender.com';
+
+  function normalizeUrl(value) {
+    return String(value || '').trim().replace(/\/+$/, '');
+  }
+
+  function isStaleRelay(value) {
+    return normalizeUrl(value).toLowerCase() === STALE_RELAY;
+  }
+
   function resolveConfig() {
-    var relay = sessionStorage.getItem(K.relay) || localStorage.getItem(K.relay) || CFG.RELAY_BASE_URL || '';
+    var storedRelay = sessionStorage.getItem(K.relay) || localStorage.getItem(K.relay) || '';
+    if (isStaleRelay(storedRelay)) {
+      // 예전 잘못된 주소가 이 브라우저에 저장돼 있으면 지우고 넘어간다.
+      sessionStorage.removeItem(K.relay);
+      localStorage.removeItem(K.relay);
+      storedRelay = '';
+    }
+    var relay = storedRelay || CFG.RELAY_BASE_URL || '';
     var client = sessionStorage.getItem(K.client) || localStorage.getItem(K.client) || CFG.GOOGLE_CLIENT_ID || '';
-    state.relay = String(relay).trim().replace(/\/+$/, '');
+    state.relay = normalizeUrl(relay);
+    if (isStaleRelay(state.relay)) state.relay = normalizeUrl(CFG.RELAY_BASE_URL);
     state.clientId = String(client).trim();
     return !placeholder(state.relay) && !placeholder(state.clientId);
   }
@@ -111,6 +130,28 @@
   }
 
   /* ---------------------------------------------------------- 인증 */
+  var LOGIN_ERRORS = {
+    email_not_allowed: '이 Google 계정은 허용 목록(ALLOWED_EMAILS)에 없어요. 등록된 계정(showcusmagic@gmail.com · daeyoung826@gmail.com · the.be.beom@gmail.com) 중 하나로 다시 시도해 주세요.',
+    email_not_verified: '이 Google 계정은 이메일 인증이 끝나지 않았어요. 인증된 계정으로 다시 시도해 주세요.',
+    invalid_google_token: 'Google 로그인 정보를 확인하지 못했어요. 창을 새로고침한 뒤 다시 시도해 주세요.',
+    google_login_not_configured: '릴레이 서버에 Google 로그인 설정(GOOGLE_CLIENT_ID)이 아직 없어요. 서버 환경변수를 확인해 주세요.',
+    allowed_emails_not_configured: '릴레이 서버에 허용 계정(ALLOWED_EMAILS)이 설정되지 않았어요.',
+    relay_not_configured: '릴레이 서버에 공용 키(RELAY_SHARED_KEY)가 아직 설정되지 않았어요.',
+    invalid_api_key: '릴레이 서버의 공용 키 설정이 맞지 않아요.',
+    auth_required: '로그인이 필요해요. 다시 로그인해 주세요.',
+    network: '릴레이 서버에 연결하지 못했어요. 주소가 맞는지 확인해 주세요.'
+  };
+
+  function relayLabel() {
+    return state.relay ? state.relay.replace(/^https?:\/\//, '') : '';
+  }
+
+  function loginErrorMessage(err) {
+    var code = err && err.code;
+    var message = LOGIN_ERRORS[code] || (err && err.message) || '로그인하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+    return relayLabel() ? message + ' · 릴레이 ' + relayLabel() : message;
+  }
+
   function loginWithIdToken(idToken) {
     refs.loginError.textContent = '';
     api('/api/auth/google', { method: 'POST', body: { id_token: idToken } })
@@ -122,7 +163,7 @@
         showApp();
       })
       .catch(function (err) {
-        refs.loginError.textContent = err && err.message ? err.message : '로그인하지 못했어요.';
+        refs.loginError.textContent = loginErrorMessage(err);
       });
   }
 
@@ -203,6 +244,11 @@
         }
         return data;
       });
+    }).catch(function (err) {
+      if (err && err.code) throw err;  // 위에서 만든 오류(unauthorized·rate_limited 등)는 그대로
+      var netErr = new Error(LOGIN_ERRORS.network + (relayLabel() ? ' (' + relayLabel() + ')' : ''));
+      netErr.code = 'network';
+      throw netErr;
     });
   }
 
@@ -237,6 +283,7 @@
   function partyOf(source) {
     if (source === 'pickle') return { cls: 'pickle', name: '피클 AI', emoji: '🥒' };
     if (source === 'claude') return { cls: 'claude', name: '클로드 듀엣', emoji: '🟠' };
+    if (source === 'ultron') return { cls: 'ultron', name: '울트론', emoji: '🟣' };
     return { cls: 'muse', name: '메타 뮤즈', emoji: '🎭' };
   }
 
@@ -316,10 +363,10 @@
 
   var EMPTY_DESK =
     '<div class="empty"><span class="big">💬</span>아래에 지시를 적으면<br>' +
-    '피클 AI · 메타 뮤즈 · 클로드 듀엣이 답해요.</div>';
+    '피클 AI · 메타 뮤즈 · 클로드 듀엣 · 울트론이 답해요.</div>';
   var EMPTY_ROOM =
     '<div class="empty"><span class="big">🤝</span>자동 회의를 켜고 주제를 보내면<br>' +
-    '세 AI가 차례로 답을 이어 갑니다.<br><span class="tiny">4턴 · 6턴 · 8턴 중에 고를 수 있어요.</span></div>';
+    '네 AI가 차례로 답을 이어 갑니다.<br><span class="tiny">4턴 · 6턴 · 8턴 중에 고를 수 있어요.</span></div>';
 
   function render() {
     renderRoomDot();
@@ -501,8 +548,12 @@
     };
 
     refs.setupSave.addEventListener('click', function () {
-      var relay = (refs.setupRelay.value || '').trim().replace(/\/+$/, '');
+      var relay = normalizeUrl(refs.setupRelay.value);
       var client = (refs.setupClient.value || '').trim();
+      if (isStaleRelay(relay)) {
+        refs.setupError.textContent = '예전 주소예요. https://ai-office-relay-thxt.onrender.com 을 넣어 주세요.';
+        return;
+      }
       if (!/^https?:\/\//.test(relay)) {
         refs.setupError.textContent = '릴레이 주소는 https:// 로 시작해야 해요.';
         return;
@@ -597,6 +648,14 @@
         meeting_id: 'mtg_demo', turn_index: 3, max_turns: 4, turns_left: 1
       },
       {
+        id: 'msg_demo6', source: 'ultron', status: 'done', acked: true,
+        message: '쿠팡 본인인증 다시 통과해 줘',
+        topic: '쿠팡 본인인증 다시 통과해 줘',
+        reply: '본인인증 통과했고 주문 상태를 확인했어요. 결제는 하지 않았습니다 — 진행할지 알려 주세요.',
+        created_at: at(2100), replied_at: at(2060),
+        meeting_id: null, turn_index: 1, max_turns: 1, turns_left: 0
+      },
+      {
         id: 'msg_demo5', source: 'claude', status: 'done', acked: true,
         message: '이번 주 강의 제안서 초안 잡아 줘',
         topic: '이번 주 강의 제안서 초안 잡아 줘',
@@ -645,7 +704,7 @@
         })
         .catch(function (err) {
           if (err && err.code === 'unauthorized') return; // logout() 이 화면을 바꿈
-          showLogin('릴레이에 연결하지 못했어요. 주소를 확인해 주세요.');
+          showLogin(loginErrorMessage(err));
         });
       return;
     }
