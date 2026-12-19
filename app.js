@@ -285,6 +285,7 @@
     if (source === 'claude') return { cls: 'claude', name: '클로드 듀엣', emoji: '🟠' };
     if (source === 'ultron') return { cls: 'ultron', name: '울트론', emoji: '🟣' };
     if (source === 'gemini') return { cls: 'gemini', name: '제미나이', emoji: '💎' };
+    if (source === 'cue') return { cls: 'cue', name: 'Cue', emoji: '🟡' };
     return { cls: 'muse', name: '메타 뮤즈', emoji: '🎭' };
   }
 
@@ -364,10 +365,10 @@
 
   var EMPTY_DESK =
     '<div class="empty"><span class="big">💬</span>아래에 지시를 적으면<br>' +
-    '피클 AI · 메타 뮤즈 · 클로드 듀엣 · 울트론 · 제미나이가 답해요.</div>';
+    '피클 AI · 메타 뮤즈 · 클로드 듀엣 · 울트론 · 제미나이 · Cue가 답해요.</div>';
   var EMPTY_ROOM =
     '<div class="empty"><span class="big">🤝</span>자동 회의를 켜고 주제를 보내면<br>' +
-    '네 AI가 차례로 답을 이어 갑니다.<br><span class="tiny">4턴 · 6턴 · 8턴 중에 고를 수 있어요.</span></div>';
+    'AI들이 차례로 답을 이어 갑니다.<br><span class="tiny">4턴 · 6턴 · 8턴 중에 고를 수 있어요.</span></div>';
 
   function render() {
     renderRoomDot();
