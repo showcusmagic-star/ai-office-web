@@ -288,6 +288,9 @@
     if (source === 'cue') return { cls: 'cue', name: 'Cue', emoji: '🟡' };
     if (source === 'grok') return { cls: 'grok', name: 'Grok', emoji: '𝕏' };
     if (source === 'genspark') return { cls: 'genspark', name: 'Genspark', emoji: '✨' };
+    if (source === 'click') return { cls: 'click', name: '클릭 (Click)', emoji: '🖱️' };
+    if (source === 'bird') return { cls: 'bird', name: '네이버 버드', emoji: '🐦' };
+    if (source === 'manus') return { cls: 'manus', name: 'Manus', emoji: '🧠' };
     return { cls: 'muse', name: '메타 뮤즈', emoji: '🎭' };
   }
 
@@ -367,7 +370,8 @@
 
   var EMPTY_DESK =
     '<div class="empty"><span class="big">💬</span>아래에 지시를 적으면<br>' +
-    '피클 AI · 메타 뮤즈 · 클로드 듀엣 · 울트론 · 제미나이 · Cue · Grok · Genspark가 답해요.</div>';
+    '피클 AI · 메타 뮤즈 · 클로드 듀엣 · 울트론 · 제미나이 · Cue · Grok · Genspark · 클릭 · 버드 · Manus가 답해요.<br>' +
+    '<span class="tiny">Gamma·Slack 같은 도구·채널은 위 칩이 아니라 멤버와 구분해 표시돼요.</span></div>';
   var EMPTY_ROOM =
     '<div class="empty"><span class="big">🤝</span>자동 회의를 켜고 주제를 보내면<br>' +
     'AI들이 차례로 답을 이어 갑니다.<br><span class="tiny">4턴 · 6턴 · 8턴 중에 고를 수 있어요.</span></div>';
@@ -535,6 +539,12 @@
     });
   }
 
+  function showTargetNote() {
+    if (!refs.targetNote) return;
+    var chip = refs.targetRow.querySelector('.chip.is-active');
+    refs.targetNote.textContent = (chip && chip.dataset.note) ? chip.dataset.note : '';
+  }
+
   function wire() {
     refs = {
       setup: $('setup-view'), login: $('login-view'), app: $('app-view'),
@@ -547,6 +557,7 @@
       deskInput: $('desk-input'), roomInput: $('room-input'),
       deskSend: $('desk-send'), roomSend: $('room-send'),
       targetRow: $('target-row'),
+      targetNote: $('target-note'),
       tidy: $('tidy'), undo: $('undo-tidy'),
       roomDot: $('room-dot'), toast: $('toast')
     };
@@ -587,7 +598,10 @@
       Array.prototype.forEach.call(refs.targetRow.querySelectorAll('.chip'), function (node) {
         node.classList.toggle('is-active', node === chip);
       });
+      showTargetNote();
     });
+
+    showTargetNote();
 
     wireMode('desk');
     wireMode('room');
@@ -689,6 +703,28 @@
         topic: '이번 주 강의 제안서 초안 잡아 줘',
         reply: '제안서는 ①대상·인원 ②기대효과 ③90분 구성 ④견적 4블록으로 잡았습니다. 초안 링크는 Gmail 초안함에 넣어 뒀어요 — 보내기 전에 확인만 해 주세요.',
         created_at: at(1500), replied_at: at(1480),
+        meeting_id: null, turn_index: 1, max_turns: 1, turns_left: 0
+      },
+      {
+        id: 'msg_demo10', source: 'click', status: 'done', acked: true,
+        message: '앱: 네이버 지도 / 대상: 부산 마술 강의 / 원하는 결과: 평점 높은 공연장 5곳 임시저장 / 멈출 지점: 저장 확정 직전',
+        topic: '네이버 지도 공연장 임시저장',
+        reply: '네이버 지도에서 조건에 맞는 공연장 5곳을 찾아 임시저장 목록에 넣어 뒀어요. 저장 확정은 하지 않았습니다.',
+        created_at: at(300), replied_at: at(290),
+        meeting_id: null, turn_index: 1, max_turns: 1, turns_left: 0
+      },
+      {
+        id: 'msg_demo11', source: 'bird', status: 'pending', acked: false,
+        message: '네이버 예약 내역 확인해 줘',
+        topic: '네이버 예약 내역 확인', reply: null,
+        created_at: at(120), replied_at: null,
+        meeting_id: null, turn_index: 1, max_turns: 1, turns_left: 0
+      },
+      {
+        id: 'msg_demo12', source: 'manus', status: 'pending', acked: false,
+        message: '이번 주 강의 제안서 초안 정리해 줘',
+        topic: '강의 제안서 초안 정리', reply: null,
+        created_at: at(90), replied_at: null,
         meeting_id: null, turn_index: 1, max_turns: 1, turns_left: 0
       },
       {

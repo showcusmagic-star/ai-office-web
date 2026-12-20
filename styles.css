@@ -1,6 +1,6 @@
 /* AI 비서실 · 대시보드 스타일
    - 모바일(390px) 우선, 넓은 화면에서는 대화 폭만 넓어집니다.
-   - 색: 나=노랑 #FEE500, 피클=민트, 메타 뮤즈=연보라, 클로드 듀엣=살구, 울트론=보라, 제미나이=하늘, Cue=노랑연하, Grok=슬레이트, Genspark=분홍
+   - 색: 나=노랑 #FEE500, 피클=민트, 메타 뮤즈=연보라, 클로드 듀엣=살구, 울트론=보라, 제미나이=하늘, Cue=노랑연하, Grok=슬레이트, Genspark=분홍, 클릭=주황빛 살구, 버드=라임, Manus=연보라분홍
 */
 
 :root {
@@ -27,6 +27,12 @@
   --grok-ink: #1e293b;
   --genspark: #ffd6e7;
   --genspark-ink: #5a1435;
+  --click: #ffd8b8;
+  --click-ink: #4a2306;
+  --bird: #dff2b0;
+  --bird-ink: #2f3b06;
+  --manus: #f5d0fe;
+  --manus-ink: #4a044e;
   --brand: #15161a;
   --danger: #d64545;
   --radius: 16px;
@@ -229,6 +235,40 @@ button { font: inherit; cursor: pointer; }
 .chip.is-active { background: #15161a; border-color: #15161a; color: #fff; }
 .chip-emoji { font-size: 14px; }
 
+.target-note {
+  flex-basis: 100%;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 도구·채널 (비서 멤버와 구분) */
+.tool-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.tool-label { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); }
+.tool-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px dashed var(--line);
+  background: #fafbfc;
+  color: var(--ink-soft);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.tool-chip em { font-style: normal; font-weight: 500; opacity: .85; }
+
 /* ------------------------------------------------------------ 대화 */
 .messages {
   flex: 1;
@@ -273,6 +313,9 @@ button { font: inherit; cursor: pointer; }
 .avatar.cue { background: var(--cue); }
 .avatar.grok { background: var(--grok); }
 .avatar.genspark { background: var(--genspark); }
+.avatar.click { background: var(--click); }
+.avatar.bird { background: var(--bird); }
+.avatar.manus { background: var(--manus); }
 
 .bubble-col { min-width: 0; max-width: 78%; display: flex; flex-direction: column; gap: 3px; }
 .row.me .bubble-col { align-items: flex-end; }
@@ -316,6 +359,9 @@ button { font: inherit; cursor: pointer; }
 .bubble.cue { background: var(--cue); color: var(--cue-ink); border-bottom-left-radius: 6px; }
 .bubble.grok { background: var(--grok); color: var(--grok-ink); border-bottom-left-radius: 6px; }
 .bubble.genspark { background: var(--genspark); color: var(--genspark-ink); border-bottom-left-radius: 6px; }
+.bubble.click { background: var(--click); color: var(--click-ink); border-bottom-left-radius: 6px; }
+.bubble.bird { background: var(--bird); color: var(--bird-ink); border-bottom-left-radius: 6px; }
+.bubble.manus { background: var(--manus); color: var(--manus-ink); border-bottom-left-radius: 6px; }
 
 .meta { font-size: 10.5px; color: #9aa0ad; padding: 0 3px; }
 
