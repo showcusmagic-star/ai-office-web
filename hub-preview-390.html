@@ -20,7 +20,8 @@
       var tab = qs('tab') || 'cmd', preset = qs('preset') || '';
       var names = {cmd:'⚡ 명령', status:'📊 현황', team:'🤖 팀원'};
       document.getElementById('label').textContent = (names[tab] || tab) + ' · 390×844 미리보기 (목업 데이터)';
-      document.getElementById('frame').src = 'hub-preview.html?tab=' + encodeURIComponent(tab) + (preset ? '&preset=' + encodeURIComponent(preset) : '');
+      var v = qs('v') || '1';
+      document.getElementById('frame').src = 'hub-preview.html?tab=' + encodeURIComponent(tab) + (preset ? '&preset=' + encodeURIComponent(preset) : '') + '&v=' + encodeURIComponent(v);
     })();
   </script>
 </body>
