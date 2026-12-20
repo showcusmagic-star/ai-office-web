@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#15161a">
 <meta name="robots" content="noindex">
 <title>AI 비서실</title>
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-<script src="config.js?v=7"></script>
+<script src="config.js?v=8"></script>
 </head>
 <body>
 
@@ -36,7 +36,7 @@
   <div class="card">
     <div class="card-emoji">🤖</div>
     <h1>AI 비서실</h1>
-    <p class="muted">메타 뮤즈 · 피클 AI · 클로드 듀엣 · 울트론 · 제미나이 · Cue가 함께 쓰는 대화방입니다.<br>허용된 Google 계정으로만 들어올 수 있어요.</p>
+    <p class="muted">메타 뮤즈 · 피클 AI · 클로드 듀엣 · 울트론 · 제미나이 · Cue · Grok · Genspark가 함께 쓰는 대화방입니다.<br>허용된 Google 계정으로만 들어올 수 있어요.</p>
     <div id="gsi-button" class="gsi-wrap"></div>
     <p id="login-error" class="error" role="alert"></p>
     <p class="tiny muted">세션은 이 탭에서만 유지되고 24시간 뒤 만료됩니다.</p>
@@ -77,6 +77,8 @@
           <button class="chip" data-target="ultron" type="button"><span class="chip-emoji">🟣</span>울트론</button>
           <button class="chip" data-target="gemini" type="button"><span class="chip-emoji">💎</span>제미나이</button>
           <button class="chip" data-target="cue" type="button"><span class="chip-emoji">🟡</span>Cue</button>
+          <button class="chip" data-target="grok" type="button"><span class="chip-emoji">𝕏</span>Grok</button>
+          <button class="chip" data-target="genspark" type="button"><span class="chip-emoji">✨</span>Genspark</button>
         </div>
       </div>
       <div id="desk-messages" class="messages"></div>
@@ -100,7 +102,7 @@
     <!-- 에이전트 채팅방 -->
     <section class="pane hidden" data-pane="room" role="tabpanel">
       <div class="pane-head room-head">
-        <div class="room-title">🎭 메타 뮤즈 <span class="amp">·</span> 🥒 피클 <span class="amp">·</span> 🟠 클로드 듀엣 <span class="amp">·</span> 🟣 울트론 <span class="amp">·</span> 💎 제미나이 <span class="amp">·</span> 🟡 Cue</div>
+        <div class="room-title">🎭 메타 뮤즈 <span class="amp">·</span> 🥒 피클 <span class="amp">·</span> 🟠 클로드 듀엣 <span class="amp">·</span> 🟣 울트론 <span class="amp">·</span> 💎 제미나이 <span class="amp">·</span> 🟡 Cue <span class="amp">·</span> 𝕏 Grok <span class="amp">·</span> ✨ Genspark</div>
         <div class="room-tools">
           <button id="tidy" class="ghost tiny-btn" type="button">정리</button>
           <button id="undo-tidy" class="ghost tiny-btn" type="button">되돌리기</button>
@@ -128,6 +130,6 @@
   <div id="toast" class="toast hidden" role="status"></div>
 </div>
 
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

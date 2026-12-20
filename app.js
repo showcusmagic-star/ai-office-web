@@ -286,6 +286,8 @@
     if (source === 'ultron') return { cls: 'ultron', name: '울트론', emoji: '🟣' };
     if (source === 'gemini') return { cls: 'gemini', name: '제미나이', emoji: '💎' };
     if (source === 'cue') return { cls: 'cue', name: 'Cue', emoji: '🟡' };
+    if (source === 'grok') return { cls: 'grok', name: 'Grok', emoji: '𝕏' };
+    if (source === 'genspark') return { cls: 'genspark', name: 'Genspark', emoji: '✨' };
     return { cls: 'muse', name: '메타 뮤즈', emoji: '🎭' };
   }
 
@@ -365,7 +367,7 @@
 
   var EMPTY_DESK =
     '<div class="empty"><span class="big">💬</span>아래에 지시를 적으면<br>' +
-    '피클 AI · 메타 뮤즈 · 클로드 듀엣 · 울트론 · 제미나이 · Cue가 답해요.</div>';
+    '피클 AI · 메타 뮤즈 · 클로드 듀엣 · 울트론 · 제미나이 · Cue · Grok · Genspark가 답해요.</div>';
   var EMPTY_ROOM =
     '<div class="empty"><span class="big">🤝</span>자동 회의를 켜고 주제를 보내면<br>' +
     'AI들이 차례로 답을 이어 갑니다.<br><span class="tiny">4턴 · 6턴 · 8턴 중에 고를 수 있어요.</span></div>';
@@ -655,6 +657,22 @@
         topic: '내일 30명 기업 청렴교육 90분 구성안 3줄로 잡아 줘',
         reply: '①도입 15분 — 마술 오프닝으로 청렴 가치에 시선을 모으고 참여 동기를 만듭니다.\n②본격 60분 — 투명성·공정성을 관객 참여형 마술과 사례로 풀어냅니다.\n③마무리 15분 — 팀별 서약 카드 작성과 단체 마술로 마감합니다.',
         created_at: at(420), replied_at: at(419),
+        meeting_id: null, turn_index: 1, max_turns: 1, turns_left: 0
+      },
+      {
+        id: 'msg_demo8', source: 'grok', status: 'done', acked: true,
+        message: '12월 강의 홍보 문구 아이디어 3개만 뽑아 줘',
+        topic: '12월 강의 홍보 문구 아이디어 3개만 뽑아 줘',
+        reply: '① “회의가 달라지는 90분” ② “마술 한 동작으로 배우는 청렴” ③ “아이들이 먼저 손드는 특강” — 셋 다 제목과 첫 줄에 쓸 수 있어요.',
+        created_at: at(380), replied_at: at(379),
+        meeting_id: null, turn_index: 1, max_turns: 1, turns_left: 0
+      },
+      {
+        id: 'msg_demo9', source: 'genspark', status: 'done', acked: true,
+        message: '연말 감사 메일 초안 짧게 써 줘',
+        topic: '연말 감사 메일 초안 짧게 써 줘',
+        reply: '올 한 해 함께해 주셔서 감사합니다. 내년에도 강의와 공연으로 좋은 시간 만들어 가겠습니다. 따뜻한 연말 보내세요.',
+        created_at: at(360), replied_at: at(359),
         meeting_id: null, turn_index: 1, max_turns: 1, turns_left: 0
       },
       {
