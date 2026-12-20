@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AI 비서실 허브 · 390px 미리보기</title>
+<style>
+  body { margin: 0; background: #2a2c33; color: #d7d9e0; font-family: -apple-system, "Noto Sans KR", sans-serif; padding: 16px; }
+  .label { font-size: 12px; color: #9aa0ad; margin: 0 0 8px; }
+  .frame { width: 390px; height: 844px; border: 0; border-radius: 26px; box-shadow: 0 18px 50px rgba(0,0,0,.45); background: #fff; display: block; }
+</style>
+</head>
+<body>
+  <div class="label" id="label">390×844 미리보기 (목업 데이터)</div>
+  <iframe class="frame" id="frame" src="hub-preview.html?tab=cmd" title="AI 비서실 허브 390px 미리보기"></iframe>
+  <script>
+    (function(){
+      function qs(n){ var m = new RegExp('[?&]'+n+'=([^&]*)').exec(location.search); return m ? decodeURIComponent(m[1]) : ''; }
+      var tab = qs('tab') || 'cmd', preset = qs('preset') || '';
+      var names = {cmd:'⚡ 명령', status:'📊 현황', team:'🤖 팀원'};
+      document.getElementById('label').textContent = (names[tab] || tab) + ' · 390×844 미리보기 (목업 데이터)';
+      document.getElementById('frame').src = 'hub-preview.html?tab=' + encodeURIComponent(tab) + (preset ? '&preset=' + encodeURIComponent(preset) : '');
+    })();
+  </script>
+</body>
+</html>
