@@ -510,10 +510,11 @@
   function allStatus(res, live) {
     var err = allResultError(res);
     if (res.ok === false) return { cls: 'fail', text: '⚠️ 실패' + (err ? ' · ' + err : '') };
+    if (res.delegated_to) return { cls: 'done', text: '🤝 ' + partyOf(res.delegated_to).name + '에게 위임' };
     if (live && live.status === 'done') return { cls: 'done', text: res.auto_replied ? '✅ 즉시 답변' : '✅ 완료' };
     if (res.agent_mode || (live && live.mode === 'agent')) {
       var delegation = res.delegation || (live && live.delegation) || '';
-      var where = delegation === 'gemini-web' ? '제미나이 웹 에이전트' : (delegation || '에이전트 위임');
+      var where = delegation === 'gemini-web-agent' ? '제미나이 에이전트 탭' : (delegation || '에이전트 위임');
       return { cls: 'pending', text: '🤖 작업 위임 · 5분 감시 (' + where + ')' };
     }
     if (err && err !== 'not_configured') return { cls: 'pending', text: '⏳ 5분 감시 대체 (' + err + ')' };
@@ -541,9 +542,18 @@
         var party = partyOf(res.target);
         var st = allStatus(res, live);
         var delegation = item.delegation || res.delegation || '';
-        var tag = (res.agent_mode || item.mode === 'agent')
-          ? '<div><span class="bres-tag">🤖 에이전트 작업 모드' + (delegation ? ' · ' + esc(delegation) : '') + '</span></div>'
-          : '';
+        var tag = '';
+        if (res.delegated_to) {
+          var dItem = res.delegated_item_id
+            ? state.feed.filter(function (x) { return x.id === res.delegated_item_id; })[0]
+            : null;
+          var dState = dItem ? (dItem.status === 'done' ? '✅ 완료' : '⏳ 대기') : '⏳ 대기';
+          tag = '<div><span class="bres-tag">🤝 ' + esc(partyOf(res.delegated_to).name) +
+            '에게 위임 · 위임 항목 ' + dState + '</span></div>';
+        } else if (res.agent_mode || item.mode === 'agent') {
+          tag = '<div><span class="bres-tag">🤖 에이전트 작업 모드' +
+            (delegation ? ' · ' + esc(delegation) : '') + '</span></div>';
+        }
         var body;
         if (item.reply) {
           body = esc(item.reply.length > 220 ? item.reply.slice(0, 220) + ' …' : item.reply);
@@ -607,6 +617,9 @@
           auto_replied: !!r.auto_replied,
           agent_mode: !!r.agent_mode,
           delegation: r.delegation || null,
+          planner_action: r.planner_action || null,
+          delegated_to: r.delegated_to || null,
+          delegated_item_id: r.delegated_item_id || null,
           gemini_error: r.gemini_error || null,
           grok_error: r.grok_error || null,
           genspark_error: r.genspark_error || null,
