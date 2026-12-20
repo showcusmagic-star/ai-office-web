@@ -240,19 +240,20 @@
     position: relative;
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
     min-height: 44px;
-    padding: 5px 8px;
+    padding: 5px 6px;
     border: 1px solid var(--line);
     border-radius: 10px;
     background: var(--card2);
     color: var(--ink2);
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     user-select: none;
     min-width: 0;
   }
+  label.pick .pick-emoji { font-size: 12px; flex-shrink: 0; }
   label.pick input {
     position: absolute;
     opacity: 0;
@@ -458,8 +459,8 @@
     border-radius: 8px;
     font-size: 11.5px;
     font-weight: 700;
-    padding: 0 10px;
-    min-height: 32px;
+    padding: 0 12px;
+    min-height: 44px;
     cursor: pointer;
     flex-shrink: 0;
   }
@@ -548,6 +549,12 @@
     font-weight: 700;
     color: var(--ink);
     line-height: 1.35;
+    word-break: keep-all;
+  }
+  @media (max-width: 520px) {
+    .usage-sub, .usage-link { display: none; }
+    .usage-top span { white-space: nowrap; }
+    .usage-val { font-size: 11.5px; }
   }
   .usage-sub {
     font-size: 10.5px;
@@ -804,7 +811,7 @@
   <section id="pane-cmd" role="tabpanel" aria-label="명령">
     <div class="card">
       <label for="cmd-input" style="position:absolute;left:-9999px;">통합 명령 입력</label>
-      <textarea class="cmd-input" id="cmd-input" placeholder="실행할 지시를 적으세요. 예) “쿠팡에서 주문한 거 반품 신청해줘” → 🖱️ 클릭 자동 · “호텔 예약 조건 조사해줘” → 💎 제미나이 에이전트 자동"></textarea>
+      <textarea class="cmd-input" id="cmd-input" placeholder="실행할 지시를 적으세요. 예) 쿠팡 반품 신청 → 클릭 · 호텔 예약 조사 → 제미나이 에이전트"></textarea>
 
       <div class="smart" id="smart-banner" aria-live="polite"></div>
 
@@ -933,7 +940,7 @@
       sessionStorage.setItem('aihub.draft', '쿠팡에서 주문한 거 반품 신청해줘');
       sessionStorage.setItem('aihub.sel', JSON.stringify({s:['click'], m:'auto'}));
     } else if (preset === 'agent') {
-      sessionStorage.setItem('aihub.draft', '호텔 예약 조건 조사해서 정리해줘');
+      sessionStorage.setItem('aihub.draft', '부산 호텔 예약 조건 조사해서 정리해줘');
       sessionStorage.setItem('aihub.sel', JSON.stringify({s:['gemini'], m:'agent'}));
       sessionStorage.setItem('aihub.results', JSON.stringify({at:'22:47:10', results: [{"target": "click", "ok": true, "auto_replied": false, "agent_mode": false, "delegation": null, "planner_action": null, "delegated_to": null, "delegated_item_id": null, "item": {"id": "msg_new1", "message": "쿠팡 / 주문 내역 / 최근 주문 확인 / 결제하지 말 것", "source": "click", "status": "pending", "reply": null, "created_at": "2026-12-20T13:16:00Z", "replied_at": null, "batch_id": "bcast_demo01", "mode": null, "delegation": null, "origin_id": null, "delegated_from": null, "delegated_to": null, "delegated_item_id": null, "meeting_id": null, "turn_index": 1, "max_turns": 1}}, {"target": "gemini", "ok": true, "auto_replied": false, "agent_mode": true, "delegation": "gemini-web-agent", "planner_action": null, "delegated_to": null, "delegated_item_id": null, "item": {"id": "msg_new2", "message": "호텔 예약 조건 조사해줘", "source": "gemini", "status": "pending", "reply": null, "created_at": "2026-12-20T13:16:00Z", "replied_at": null, "batch_id": "bcast_demo01", "mode": "agent", "delegation": "gemini-web-agent", "origin_id": null, "delegated_from": null, "delegated_to": null, "delegated_item_id": null, "meeting_id": null, "turn_index": 1, "max_turns": 1}}]}));
     } else if (preset === 'plain') {
@@ -1137,6 +1144,14 @@
     var mm = ("0" + d.getMinutes()).slice(-2);
     return (d.getMonth() + 1) + "/" + d.getDate() + " " + hh + ":" + mm;
   }
+  function fmtEnd(createdIso, repliedIso) {
+    if (!repliedIso) return "";
+    var c = new Date(createdIso || 0), r = new Date(repliedIso);
+    if (isNaN(r.getTime())) return "";
+    var sameDay = !isNaN(c.getTime()) && c.getFullYear() === r.getFullYear() && c.getMonth() === r.getMonth() && c.getDate() === r.getDate();
+    if (sameDay) return ("0" + r.getHours()).slice(-2) + ":" + ("0" + r.getMinutes()).slice(-2);
+    return fmtTime(repliedIso);
+  }
   function nowClock() {
     var d = new Date();
     return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2) + ":" + ("0" + d.getSeconds()).slice(-2);
@@ -1317,7 +1332,7 @@
     if (item.status === "doing") {
       return { cls: "doing", tag: "⚙️ 진행 중", sub: "처리 중", tone: "blue" };
     }
-    return { cls: "pending", tag: "⏳ 5분 감시 대기", sub: "릴레이 대기열에 쌓였어요", tone: "" };
+    return { cls: "pending", tag: "⏳ 5분 감시 대기", sub: autoErr ? ("자동 응답 메모: " + autoErr + " · 대기열 유지") : "릴레이 대기열에 쌓였어요", tone: "" };
   }
 
   function renderResults() {
@@ -1396,7 +1411,7 @@
     var stTxt = it.status === "done" ? "✅ 완료" : (it.status === "doing" ? "⚙️ 진행 중" : "⏳ 대기");
     var who = memberLabel(it.source);
     var t1 = fmtTime(it.created_at);
-    var t2 = it.replied_at ? fmtTime(it.replied_at) : "";
+    var t2 = fmtEnd(it.created_at, it.replied_at);
     var when = t2 ? (t1 + " → " + t2) : t1;
 
     var tags = [];
