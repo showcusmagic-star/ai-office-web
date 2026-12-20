@@ -24,7 +24,7 @@
   var POLL_ROOM = 28000;   // 에이전트 채팅방: 28초
   var BURST_EVERY = 5000;  // 보낸 직후 45초 동안은 조금 더 자주
   var BURST_FOR = 45000;
-  var ALL_TARGETS = ['pickle', 'ultron', 'muse', 'claude', 'gemini', 'cue', 'grok', 'genspark', 'click', 'bird', 'manus'];
+  var ALL_TARGETS = ['pickle', 'ultron', 'muse', 'claude', 'gemini', 'cue', 'grok', 'genspark', 'click', 'bird', 'manus', 'adot'];
 
   var state = {
     relay: '',
@@ -296,6 +296,7 @@
     if (source === 'click') return { cls: 'click', name: '클릭 (Click)', emoji: '🖱️' };
     if (source === 'bird') return { cls: 'bird', name: '네이버 버드', emoji: '🐦' };
     if (source === 'manus') return { cls: 'manus', name: 'Manus', emoji: '🧠' };
+    if (source === 'adot') return { cls: 'adot', name: '에이닷', emoji: '🅰️' };
     return { cls: 'muse', name: '메타 뮤즈', emoji: '🎭' };
   }
 
@@ -494,7 +495,7 @@
     }
     if (refs.allNote) {
       if (!n) refs.allNote.textContent = '대상을 1명 이상 선택해 주세요.';
-      else if (n === ALL_TARGETS.length) refs.allNote.textContent = '11명 전원에게 같은 지시를 한 번에 보냅니다.';
+      else if (n === ALL_TARGETS.length) refs.allNote.textContent = '12명 전원에게 같은 지시를 한 번에 보냅니다.';
       else refs.allNote.textContent = '선택: ' + state.allTargets.map(function (t) {
         var p = partyOf(t);
         return p.emoji + ' ' + p.name;
@@ -522,6 +523,7 @@
     if (res.target === 'ultron') return { cls: 'pending', text: '⏳ 대기 · 울트론 연동' };
     if (res.target === 'bird') return { cls: 'pending', text: '⏳ 대기 · 앱 전용(수동 협업)' };
     if (res.target === 'manus') return { cls: 'pending', text: '⏳ 대기 · 인증·확인 대기' };
+    if (res.target === 'adot') return { cls: 'pending', text: '⏳ 대기 · 5분 감시 전달 (all.adot.ai)' };
     return { cls: 'pending', text: '⏳ 대기 · 5분 감시 전달' };
   }
 
@@ -796,7 +798,7 @@
         box.checked = true;
       });
       syncAllTargets();
-      toast('11명 전원을 선택했어요');
+      toast('12명 전원을 선택했어요');
     });
     refs.allClear.addEventListener('click', function () {
       Array.prototype.forEach.call(refs.allTargets.querySelectorAll('input[type="checkbox"]'), function (box) {
@@ -930,6 +932,13 @@
         message: '이번 주 강의 제안서 초안 정리해 줘',
         topic: '강의 제안서 초안 정리', reply: null,
         created_at: at(90), replied_at: null,
+        meeting_id: null, turn_index: 1, max_turns: 1, turns_left: 0
+      },
+      {
+        id: 'msg_demo13', source: 'adot', status: 'pending', acked: false,
+        message: '에이닷올에게 오늘 경제 뉴스 쉽게 설명해 달라고 해 줘',
+        topic: '에이닷올 경제 뉴스 설명', reply: null,
+        created_at: at(60), replied_at: null,
         meeting_id: null, turn_index: 1, max_turns: 1, turns_left: 0
       },
       {

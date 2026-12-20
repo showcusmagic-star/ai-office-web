@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#15161a">
 <meta name="robots" content="noindex">
 <title>AI 비서실</title>
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=11">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-<script src="config.js?v=10"></script>
+<script src="config.js?v=11"></script>
 </head>
 <body>
 
@@ -83,6 +83,7 @@
           <button class="chip" data-target="click" type="button" data-note="🖱️ 클릭 (Click) · 모바일 유즈 전담 · 연결 완료(5분 감시·간접) — 공통 허브 직접 연결 없음, 등록 이메일(zestyanchor821@mail.clickapp.io) 발송 또는 전용 번호(070-5278-3188) 전화 경유 간접 실행 · 요청 형식: 앱 / 대상 / 원하는 결과 / 멈출 지점 (여러 건은 우선순위·마감 표기, 비밀번호 금지) · 가능 범위: 네이버(지도·블로그 작성/임시저장·스마트스토어), 쿠팡(주문·취소·반품·리뷰·체험단), 인스타그램, 카카오톡, 카카오T, 배민·쿠팡이츠, 캐치테이블, 토스 송금, 당근 키워드 알림, 맥도날드 M오더, YouTube, 알람·연락처"><span class="chip-emoji">🖱️</span>클릭 (Click)</button>
           <button class="chip" data-target="bird" type="button" data-note="🐦 네이버 버드 · 네이버 모바일 AI 에이전트 · 앱 전용(수동 협업) — 웹·원격 제어 불가"><span class="chip-emoji">🐦</span>네이버 버드</button>
           <button class="chip" data-target="manus" type="button" data-note="🧠 Manus · 자율 작업 에이전트 · 인증·확인 대기 (12/20 03:47 이메일 인증 메일 도착)"><span class="chip-emoji">🧠</span>Manus</button>
+          <button class="chip" data-target="adot" type="button" data-note="🅰️ 에이닷 (SKT 에이닷올) · 모두의 AI 에이전트 — 질문·검색·대신전화·증명서·일정 · 연결 완료(5분 감시·간접) · all.adot.ai 무료 웹 대화(비회원 가능), 로그인은 휴대폰 본인인증 필요 · 모바일 앱 전용 작업은 클릭 연계 · 2026-12-15 개편으로 멀티 LLM 선택은 종료되고 국산 독파모만 사용"><span class="chip-emoji">🅰️</span>에이닷</button>
         </div>
         <div id="target-note" class="target-note" aria-live="polite"></div>
       </div>
@@ -127,6 +128,7 @@
         <label class="pick" data-target="click"><input type="checkbox" value="click" checked><span>🖱️ 클릭 (Click)</span></label>
         <label class="pick" data-target="bird"><input type="checkbox" value="bird" checked><span>🐦 네이버 버드</span></label>
         <label class="pick" data-target="manus"><input type="checkbox" value="manus" checked><span>🧠 Manus</span></label>
+        <label class="pick" data-target="adot"><input type="checkbox" value="adot" checked><span>🅰️ 에이닷</span></label>
       </div>
       <div class="all-note" id="all-note">선택한 대상에게 같은 지시를 한 번에 보내고, 아래에 타겟별 결과가 표시됩니다.</div>
       <div class="all-results" id="all-results"></div>
@@ -136,7 +138,7 @@
           <button class="send" id="all-send" type="button" aria-label="통합 지시 보내기">➤</button>
         </div>
         <div class="all-foot">
-          <span class="tiny muted" id="all-count">11명 선택 (전체)</span>
+          <span class="tiny muted" id="all-count">12명 선택 (전체)</span>
           <button id="all-clear" class="ghost tiny-btn" type="button">선택 해제</button>
         </div>
       </div>
@@ -145,7 +147,7 @@
     <!-- 에이전트 채팅방 -->
     <section class="pane hidden" data-pane="room" role="tabpanel">
       <div class="pane-head room-head">
-        <div class="room-title">🎭 메타 뮤즈 <span class="amp">·</span> 🥒 피클 <span class="amp">·</span> 🟠 클로드 듀엣 <span class="amp">·</span> 🟣 울트론 <span class="amp">·</span> 💎 제미나이 <span class="amp">·</span> 🟡 Cue <span class="amp">·</span> 𝕏 Grok <span class="amp">·</span> ✨ Genspark <span class="amp">·</span> 🖱️ 클릭 <span class="amp">·</span> 🐦 버드 <span class="amp">·</span> 🧠 Manus</div>
+        <div class="room-title">🎭 메타 뮤즈 <span class="amp">·</span> 🥒 피클 <span class="amp">·</span> 🟠 클로드 듀엣 <span class="amp">·</span> 🟣 울트론 <span class="amp">·</span> 💎 제미나이 <span class="amp">·</span> 🟡 Cue <span class="amp">·</span> 𝕏 Grok <span class="amp">·</span> ✨ Genspark <span class="amp">·</span> 🖱️ 클릭 <span class="amp">·</span> 🐦 버드 <span class="amp">·</span> 🧠 Manus <span class="amp">·</span> 🅰️ 에이닷</div>
         <div class="room-tools">
           <button id="tidy" class="ghost tiny-btn" type="button">정리</button>
           <button id="undo-tidy" class="ghost tiny-btn" type="button">되돌리기</button>
@@ -173,6 +175,6 @@
   <div id="toast" class="toast hidden" role="status"></div>
 </div>
 
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

@@ -33,6 +33,8 @@
   --bird-ink: #2f3b06;
   --manus: #f5d0fe;
   --manus-ink: #4a044e;
+  --adot: #cde7e4;
+  --adot-ink: #0f3d3a;
   --brand: #15161a;
   --danger: #d64545;
   --radius: 16px;
@@ -318,6 +320,7 @@ button { font: inherit; cursor: pointer; }
 .avatar.click { background: var(--click); }
 .avatar.bird { background: var(--bird); }
 .avatar.manus { background: var(--manus); }
+.avatar.adot { background: var(--adot); }
 
 .bubble-col { min-width: 0; max-width: 78%; display: flex; flex-direction: column; gap: 3px; }
 .row.me .bubble-col { align-items: flex-end; }
@@ -364,6 +367,7 @@ button { font: inherit; cursor: pointer; }
 .bubble.click { background: var(--click); color: var(--click-ink); border-bottom-left-radius: 6px; }
 .bubble.bird { background: var(--bird); color: var(--bird-ink); border-bottom-left-radius: 6px; }
 .bubble.manus { background: var(--manus); color: var(--manus-ink); border-bottom-left-radius: 6px; }
+.bubble.adot { background: var(--adot); color: var(--adot-ink); border-bottom-left-radius: 6px; }
 
 .meta { font-size: 10.5px; color: #9aa0ad; padding: 0 3px; }
 
