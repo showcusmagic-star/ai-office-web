@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#15161a">
 <meta name="robots" content="noindex">
 <title>AI 비서실</title>
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-<script src="config.js?v=9"></script>
+<script src="config.js?v=10"></script>
 </head>
 <body>
 
@@ -60,6 +60,7 @@
 
   <nav class="tabs" role="tablist">
     <button class="tab is-active" data-tab="desk" role="tab" aria-selected="true">비서실 지시</button>
+    <button class="tab" data-tab="all" role="tab" aria-selected="false">⚡ 전체 통합</button>
     <button class="tab" data-tab="room" role="tab" aria-selected="false">
       에이전트 채팅방<span id="room-dot" class="dot hidden" aria-hidden="true"></span>
     </button>
@@ -108,6 +109,39 @@
       </div>
     </section>
 
+    <!-- ⚡ 전체 통합 -->
+    <section class="pane hidden" data-pane="all" role="tabpanel">
+      <div class="pane-head all-head">
+        <span class="pane-hint">한 번에 명령할 에이전트를 고르세요 (여러 명 선택 가능)</span>
+        <button id="all-select" class="ghost tiny-btn" type="button">⚡ 전체 통합</button>
+      </div>
+      <div class="all-targets" id="all-targets" role="group" aria-label="통합 명령 대상">
+        <label class="pick" data-target="pickle"><input type="checkbox" value="pickle" checked><span>🥒 피클 AI</span></label>
+        <label class="pick" data-target="ultron"><input type="checkbox" value="ultron" checked><span>🟣 울트론</span></label>
+        <label class="pick" data-target="muse"><input type="checkbox" value="muse" checked><span>🎭 메타 뮤즈</span></label>
+        <label class="pick" data-target="claude"><input type="checkbox" value="claude" checked><span>🟠 클로드 듀엣</span></label>
+        <label class="pick" data-target="gemini"><input type="checkbox" value="gemini" checked><span>💎 제미나이</span></label>
+        <label class="pick" data-target="cue"><input type="checkbox" value="cue" checked><span>🟡 Cue</span></label>
+        <label class="pick" data-target="grok"><input type="checkbox" value="grok" checked><span>𝕏 Grok</span></label>
+        <label class="pick" data-target="genspark"><input type="checkbox" value="genspark" checked><span>✨ Genspark</span></label>
+        <label class="pick" data-target="click"><input type="checkbox" value="click" checked><span>🖱️ 클릭 (Click)</span></label>
+        <label class="pick" data-target="bird"><input type="checkbox" value="bird" checked><span>🐦 네이버 버드</span></label>
+        <label class="pick" data-target="manus"><input type="checkbox" value="manus" checked><span>🧠 Manus</span></label>
+      </div>
+      <div class="all-note" id="all-note">선택한 대상에게 같은 지시를 한 번에 보내고, 아래에 타겟별 결과가 표시됩니다.</div>
+      <div class="all-results" id="all-results"></div>
+      <div class="composer">
+        <div class="input-row">
+          <textarea id="all-input" rows="1" placeholder="여러 에이전트에게 한 번에 보낼 지시를 적어 주세요" autocomplete="off"></textarea>
+          <button class="send" id="all-send" type="button" aria-label="통합 지시 보내기">➤</button>
+        </div>
+        <div class="all-foot">
+          <span class="tiny muted" id="all-count">11명 선택 (전체)</span>
+          <button id="all-clear" class="ghost tiny-btn" type="button">선택 해제</button>
+        </div>
+      </div>
+    </section>
+
     <!-- 에이전트 채팅방 -->
     <section class="pane hidden" data-pane="room" role="tabpanel">
       <div class="pane-head room-head">
@@ -139,6 +173,6 @@
   <div id="toast" class="toast hidden" role="status"></div>
 </div>
 
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

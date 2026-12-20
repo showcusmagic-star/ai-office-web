@@ -15,6 +15,7 @@
     email: 'ai-office.email',
     turns: 'ai-office.turns',
     cleared: 'ai-office.cleared',
+    broadcast: 'ai-office.broadcast',
     relay: 'ai-office.relay',
     client: 'ai-office.client'
   };
@@ -23,6 +24,7 @@
   var POLL_ROOM = 28000;   // 에이전트 채팅방: 28초
   var BURST_EVERY = 5000;  // 보낸 직후 45초 동안은 조금 더 자주
   var BURST_FOR = 45000;
+  var ALL_TARGETS = ['pickle', 'ultron', 'muse', 'claude', 'gemini', 'cue', 'grok', 'genspark', 'click', 'bird', 'manus'];
 
   var state = {
     relay: '',
@@ -35,6 +37,9 @@
     turns: { desk: 4, room: 4 },
     feed: [],
     cleared: '',
+    allTargets: ALL_TARGETS.slice(),
+    allResults: [],
+    allBatchId: '',
     pollTimer: null,
     pollDelay: POLL_DESK,
     burstUntil: 0,
@@ -378,7 +383,9 @@
 
   function render() {
     renderRoomDot();
-    if (state.tab === 'desk') renderDesk(); else renderRoom();
+    if (state.tab === 'desk') renderDesk();
+    else if (state.tab === 'room') renderRoom();
+    else renderAll();
   }
 
   function renderDesk() {
@@ -465,6 +472,164 @@
       })
       .catch(function (err) { toast(err.message || '보내지 못했어요.'); })
       .then(function () { input.disabled = false; input.focus(); });
+  }
+
+  /* ---------------------------------------------------------- ⚡ 전체 통합 */
+  function syncAllTargets() {
+    if (!refs.allTargets) return;
+    var boxes = refs.allTargets.querySelectorAll('input[type="checkbox"]');
+    state.allTargets = [];
+    Array.prototype.forEach.call(boxes, function (box) {
+      var on = !!box.checked;
+      if (box.parentElement) box.parentElement.classList.toggle('is-on', on);
+      if (on) state.allTargets.push(box.value);
+    });
+    updateAllNote();
+  }
+
+  function updateAllNote() {
+    var n = state.allTargets.length;
+    if (refs.allCount) {
+      refs.allCount.textContent = n === ALL_TARGETS.length ? (n + '명 선택 (전체)') : (n + '명 선택');
+    }
+    if (refs.allNote) {
+      if (!n) refs.allNote.textContent = '대상을 1명 이상 선택해 주세요.';
+      else if (n === ALL_TARGETS.length) refs.allNote.textContent = '11명 전원에게 같은 지시를 한 번에 보냅니다.';
+      else refs.allNote.textContent = '선택: ' + state.allTargets.map(function (t) {
+        var p = partyOf(t);
+        return p.emoji + ' ' + p.name;
+      }).join(', ');
+    }
+    if (refs.allSelect) refs.allSelect.classList.toggle('is-on', n === ALL_TARGETS.length);
+  }
+
+  function allResultError(res) {
+    return (res && (res.error || res.gemini_error || res.grok_error || res.genspark_error)) || '';
+  }
+
+  function allStatus(res, live) {
+    var err = allResultError(res);
+    if (res.ok === false) return { cls: 'fail', text: '⚠️ 실패' + (err ? ' · ' + err : '') };
+    if (live && live.status === 'done') return { cls: 'done', text: res.auto_replied ? '✅ 즉시 답변' : '✅ 완료' };
+    if (res.agent_mode || (live && live.mode === 'agent')) {
+      var delegation = res.delegation || (live && live.delegation) || '';
+      var where = delegation === 'gemini-web' ? '제미나이 웹 에이전트' : (delegation || '에이전트 위임');
+      return { cls: 'pending', text: '🤖 작업 위임 · 5분 감시 (' + where + ')' };
+    }
+    if (err && err !== 'not_configured') return { cls: 'pending', text: '⏳ 5분 감시 대체 (' + err + ')' };
+    if (res.target === 'muse') return { cls: 'pending', text: '⏳ 대기 · 메타 뮤즈' };
+    if (res.target === 'ultron') return { cls: 'pending', text: '⏳ 대기 · 울트론 연동' };
+    if (res.target === 'bird') return { cls: 'pending', text: '⏳ 대기 · 앱 전용(수동 협업)' };
+    if (res.target === 'manus') return { cls: 'pending', text: '⏳ 대기 · 인증·확인 대기' };
+    return { cls: 'pending', text: '⏳ 대기 · 5분 감시 전달' };
+  }
+
+  function renderAll() {
+    if (!refs.allResults) return;
+    updateAllNote();
+    var html;
+    if (!state.allResults.length) {
+      html = '<div class="empty"><span class="big">⚡</span>위에서 대상을 고르고 지시를 보내면<br>타겟별 결과가 여기에 표시됩니다.<br>' +
+        '<span class="tiny">제미나이는 질문이면 즉시, 작업 지시는 5분 감시가 웹 에이전트로 처리해요.</span></div>';
+    } else {
+      html = state.allResults.map(function (res) {
+        var live = null;
+        if (res.item && res.item.id) {
+          live = state.feed.filter(function (item) { return item.id === res.item.id; })[0] || null;
+        }
+        var item = live || res.item || {};
+        var party = partyOf(res.target);
+        var st = allStatus(res, live);
+        var delegation = item.delegation || res.delegation || '';
+        var tag = (res.agent_mode || item.mode === 'agent')
+          ? '<div><span class="bres-tag">🤖 에이전트 작업 모드' + (delegation ? ' · ' + esc(delegation) : '') + '</span></div>'
+          : '';
+        var body;
+        if (item.reply) {
+          body = esc(item.reply.length > 220 ? item.reply.slice(0, 220) + ' …' : item.reply);
+        } else if (res.ok === false) {
+          body = esc(allResultError(res) || '전송하지 못했어요.');
+        } else {
+          body = '답변이 등록되면 여기에 바로 표시돼요.';
+        }
+        return '<div class="bres">' +
+          '<div class="bres-top">' +
+            '<span class="avatar ' + party.cls + '">' + party.emoji + '</span>' +
+            '<span class="bres-name">' + esc(party.name) + '</span>' +
+            '<span class="bres-status ' + st.cls + '">' + esc(st.text) + '</span>' +
+          '</div>' + tag +
+          '<div class="bres-msg">' + body + '</div>' +
+        '</div>';
+      }).join('');
+    }
+    paint(refs.allResults, html);
+    var shown = state.feed.filter(function (item) {
+      return state.allResults.some(function (r) { return r.item && r.item.id === item.id; });
+    });
+    ackShown(shown);
+  }
+
+  function saveBroadcast() {
+    try {
+      sessionStorage.setItem(K.broadcast, JSON.stringify({ batchId: state.allBatchId, results: state.allResults }));
+    } catch (err) { /* 무시 */ }
+  }
+
+  function restoreBroadcast() {
+    try {
+      var saved = JSON.parse(sessionStorage.getItem(K.broadcast) || 'null');
+      if (saved && Array.isArray(saved.results)) {
+        state.allBatchId = saved.batchId || '';
+        state.allResults = saved.results;
+      }
+    } catch (err) { /* 무시 */ }
+  }
+
+  function sendAll() {
+    var text = (refs.allInput.value || '').trim();
+    if (!text) { refs.allInput.focus(); return; }
+    syncAllTargets();
+    if (!state.allTargets.length) { toast('대상을 1명 이상 선택해 주세요.'); return; }
+    if (state.demo) { toast('미리보기 화면이라 실제로 보내지지 않아요.'); return; }
+
+    refs.allSend.disabled = true;
+    api('/api/muse-chat/broadcast', {
+      method: 'POST',
+      body: { message: text, targets: state.allTargets.slice(), meeting_turns: 1 }
+    }).then(function (data) {
+      refs.allInput.value = '';
+      autoGrow(refs.allInput);
+      state.allBatchId = data.batch_id || '';
+      state.allResults = (data.results || []).map(function (r) {
+        return {
+          target: r.target,
+          ok: r.ok !== false,
+          auto_replied: !!r.auto_replied,
+          agent_mode: !!r.agent_mode,
+          delegation: r.delegation || null,
+          gemini_error: r.gemini_error || null,
+          grok_error: r.grok_error || null,
+          genspark_error: r.genspark_error || null,
+          error: r.error || null,
+          item: r.item || null
+        };
+      });
+      (data.items || []).forEach(function (item) {
+        if (!item || !item.id) return;
+        if (!state.feed.some(function (x) { return x.id === item.id; })) state.feed.push(item);
+      });
+      saveBroadcast();
+      state.burstUntil = Date.now() + BURST_FOR;
+      render();
+      var failed = (data.failed || []).length;
+      toast(failed ? (data.sent + '명 전송 · ' + failed + '명 실패') : (data.sent + '명에게 한 번에 보냈어요'));
+      poll();
+    }).catch(function (err) {
+      toast(err.message || '통합 지시를 보내지 못했어요.');
+    }).then(function () {
+      refs.allSend.disabled = false;
+      refs.allInput.focus();
+    });
   }
 
   /* ---------------------------------------------------------- UI 배선 */
@@ -558,6 +723,9 @@
       deskSend: $('desk-send'), roomSend: $('room-send'),
       targetRow: $('target-row'),
       targetNote: $('target-note'),
+      allTargets: $('all-targets'), allSelect: $('all-select'), allClear: $('all-clear'),
+      allResults: $('all-results'), allInput: $('all-input'), allSend: $('all-send'),
+      allCount: $('all-count'), allNote: $('all-note'),
       tidy: $('tidy'), undo: $('undo-tidy'),
       roomDot: $('room-dot'), toast: $('toast')
     };
@@ -608,6 +776,30 @@
 
     refs.deskSend.addEventListener('click', function () { sendFrom('desk'); });
     refs.roomSend.addEventListener('click', function () { sendFrom('room'); });
+
+    refs.allTargets.addEventListener('change', function () { syncAllTargets(); });
+    refs.allSelect.addEventListener('click', function () {
+      Array.prototype.forEach.call(refs.allTargets.querySelectorAll('input[type="checkbox"]'), function (box) {
+        box.checked = true;
+      });
+      syncAllTargets();
+      toast('11명 전원을 선택했어요');
+    });
+    refs.allClear.addEventListener('click', function () {
+      Array.prototype.forEach.call(refs.allTargets.querySelectorAll('input[type="checkbox"]'), function (box) {
+        box.checked = false;
+      });
+      syncAllTargets();
+    });
+    refs.allSend.addEventListener('click', function () { sendAll(); });
+    refs.allInput.addEventListener('input', function () { autoGrow(refs.allInput); });
+    refs.allInput.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        sendAll();
+      }
+    });
+    syncAllTargets();
 
     [[refs.deskInput, 'desk'], [refs.roomInput, 'room']].forEach(function (pair) {
       var box = pair[0];
@@ -738,17 +930,32 @@
     ];
   }
 
+  function demoBroadcast() {
+    var find = function (id) {
+      return state.feed.filter(function (item) { return item.id === id; })[0] || null;
+    };
+    return [
+      { target: 'gemini', ok: true, auto_replied: true, agent_mode: false, delegation: null, item: find('msg_demo7') },
+      { target: 'pickle', ok: true, auto_replied: false, agent_mode: false, delegation: null, item: find('msg_demo4') },
+      { target: 'grok', ok: true, auto_replied: false, agent_mode: false, delegation: null, item: find('msg_demo8') },
+      { target: 'bird', ok: true, auto_replied: false, agent_mode: false, delegation: null, item: find('msg_demo11') }
+    ];
+  }
+
   /* ---------------------------------------------------------- 시작 */
   function boot() {
     wire();
     restoreTurns();
     state.cleared = sessionStorage.getItem(K.cleared) || '';
+    restoreBroadcast();
 
     if (state.demo) {
       state.feed = demoFeed();
       state.email = 'showcusmagic';
+      if (!state.allResults.length) state.allResults = demoBroadcast();
       showApp();
       if (/[?&]tab=room\b/.test(location.search)) switchTab('room');
+      if (/[?&]tab=all\b/.test(location.search)) switchTab('all');
       return;
     }
 
@@ -765,6 +972,7 @@
           state.feed = data.items || [];
           showApp();
           if (/[?&]tab=room\b/.test(location.search)) switchTab('room');
+          if (/[?&]tab=all\b/.test(location.search)) switchTab('all');
         })
         .catch(function (err) {
           if (err && err.code === 'unauthorized') return; // logout() 이 화면을 바꿈
