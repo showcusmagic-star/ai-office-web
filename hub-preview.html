@@ -811,7 +811,7 @@
   <section id="pane-cmd" role="tabpanel" aria-label="명령">
     <div class="card">
       <label for="cmd-input" style="position:absolute;left:-9999px;">통합 명령 입력</label>
-      <textarea class="cmd-input" id="cmd-input" placeholder="실행할 지시를 적으세요. 예) 쿠팡 반품 신청 → 클릭 · 호텔 예약 조사 → 제미나이 에이전트"></textarea>
+      <textarea class="cmd-input" id="cmd-input" placeholder="실행할 지시를 적으세요. 예) 쿠팡 반품 신청 · 호텔 예약 조사"></textarea>
 
       <div class="smart" id="smart-banner" aria-live="polite"></div>
 
@@ -970,7 +970,7 @@
   var ALL_TARGETS = ["pickle", "ultron", "muse", "claude", "gemini", "cue", "grok", "genspark", "click", "bird", "manus"];
   var SHORT = {
     pickle: "피클", ultron: "울트론", muse: "뮤즈", claude: "클로드", gemini: "제미나이",
-    cue: "Cue", grok: "Grok", genspark: "Genspark", click: "클릭", bird: "버드", manus: "Manus"
+    cue: "Cue", grok: "Grok", genspark: "젠스파크", click: "클릭", bird: "버드", manus: "Manus"
   };
 
   // 릴레이 /api/muse-chat/targets 기준 기본값 (실시간 값이 오면 갱신)
